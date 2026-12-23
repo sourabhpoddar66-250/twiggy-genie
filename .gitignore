@@ -1,0 +1,10 @@
+node_modules/
+dist/
+server/dist/
+web/dist/
+.env
+*.log
+server/.pgdata/
+data/twiggy_genie_v1.zip
+.DS_Store
+Thumbs.db

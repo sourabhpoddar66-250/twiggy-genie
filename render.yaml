@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: twiggy-genie
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: "3001"
+      - key: HOST
+        value: 0.0.0.0
+      - key: ORDER_STAGE_SECONDS
+        value: "20"
+      - key: CONFIRMATION_TTL_SECONDS
+        value: "300"
+      # Set any ONE key below in Render Dashboard to enable live LLM tool calling:
+      # - key: GEMINI_API_KEY
+      #   sync: false
+      # - key: DATABASE_URL (optional Neon/Supabase Postgres URL)
+      #   sync: false

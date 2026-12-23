@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/api.ts","./src/main.tsx","./src/types.ts","./src/vite-env.d.ts","./src/components/authscreen.tsx","./src/components/cartpanel.tsx","./src/components/chatpanel.tsx","./src/components/exploremodal.tsx","./src/components/groupordermodal.tsx","./src/components/header.tsx","./src/components/profilemodal.tsx"],"version":"5.9.3"}
