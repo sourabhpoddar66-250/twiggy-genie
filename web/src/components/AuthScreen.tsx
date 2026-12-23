@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ShieldCheck, Sparkles, UtensilsCrossed, Zap } from "lucide-react";
+import { UtensilsCrossed } from "lucide-react";
 import { api } from "../api";
 import { ALLERGEN_OPTIONS, CITIES, type Diet, type UserProfile } from "../types";
 
@@ -66,10 +66,6 @@ export function AuthScreen({ onAuthSuccess }: Props) {
       {/* Left Hero Panel */}
       <div className="lg:w-1/2 bg-gradient-to-br from-[#1f1a17] via-[#2c2119] to-[#432312] text-white p-8 lg:p-14 flex flex-col justify-between">
         <div>
-          <div className="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-full bg-white/10 text-orange-300 text-xs font-medium mb-8">
-            <Sparkles className="w-3.5 h-3.5" />
-            Powered by Remote Streamable HTTP MCP
-          </div>
           <div className="flex items-center gap-3 mb-4">
             <div className="w-11 h-11 rounded-2xl bg-orange-500 flex items-center justify-center shadow-lg shadow-orange-500/30">
               <UtensilsCrossed className="w-6 h-6 text-white" />
@@ -77,40 +73,23 @@ export function AuthScreen({ onAuthSuccess }: Props) {
             <h1 className="text-3xl font-bold tracking-tight">Twiggy Genie</h1>
           </div>
           <p className="text-lg text-stone-300 max-w-md leading-relaxed mt-3">
-            Order food across 6 Indian cities from any AI assistant or Genie chat — safely, every
-            single time.
+            What are you eating tonight? Order from local favourites across 6 cities.
           </p>
 
-          <div className="mt-10 space-y-4 max-w-md">
-            <div className="flex items-start gap-3">
-              <div className="p-2 rounded-lg bg-emerald-500/15 text-emerald-300 mt-0.5">
-                <ShieldCheck className="w-4 h-4" />
-              </div>
-              <div>
-                <h3 className="font-semibold text-sm text-white">Code-Enforced Guardrails</h3>
-                <p className="text-xs text-stone-400 mt-0.5">
-                  Diet (veg/jain/eggetarian/nonveg), allergens, closed restaurants, ₹2,000 double
-                  confirm, and prompt-injection defense run inside the backend — never just prompts.
-                </p>
-              </div>
-            </div>
-            <div className="flex items-start gap-3">
-              <div className="p-2 rounded-lg bg-orange-500/15 text-orange-300 mt-0.5">
-                <Zap className="w-4 h-4" />
-              </div>
-              <div>
-                <h3 className="font-semibold text-sm text-white">Real /mcp Endpoint</h3>
-                <p className="text-xs text-stone-400 mt-0.5">
-                  Same 8+ typed MCP tools work seamlessly with Claude Desktop, Cursor, MCP
-                  Inspector, automated evaluators, and this Genie chat.
-                </p>
-              </div>
-            </div>
+          <div className="mt-10 space-y-3 max-w-md">
+            <p className="text-sm text-stone-300">
+              <span className="font-semibold text-white">Fast delivery</span> — Fresh meals from
+              nearby kitchens.
+            </p>
+            <p className="text-sm text-stone-300">
+              <span className="font-semibold text-white">Fits your plate</span> — Set your diet and
+              allergies once.
+            </p>
           </div>
         </div>
 
         <p className="text-xs text-stone-500 mt-10">
-          120 restaurants · 3,000 dishes · Bengaluru, Mumbai, Delhi, Hyderabad, Pune, Chennai
+          Bengaluru · Mumbai · Delhi · Hyderabad · Pune · Chennai
         </p>
       </div>
 
@@ -152,10 +131,9 @@ export function AuthScreen({ onAuthSuccess }: Props) {
             type="button"
             onClick={handleDemoLogin}
             disabled={loading}
-            className="w-full py-2.5 px-4 rounded-xl bg-orange-50 hover:bg-orange-100 border border-orange-200 text-orange-800 font-medium text-sm flex items-center justify-center gap-2 transition mb-5 disabled:opacity-60 cursor-pointer"
+            className="w-full py-2.5 px-4 rounded-xl bg-orange-50 hover:bg-orange-100 border border-orange-200 text-orange-800 font-medium text-sm flex items-center justify-center transition mb-5 disabled:opacity-60 cursor-pointer"
           >
-            <Sparkles className="w-4 h-4 text-orange-500" />
-            Quick Demo Login (Veg · No Peanut · Bengaluru)
+            Continue as demo user (Veg, Bengaluru)
           </button>
 
           <div className="relative mb-5">
