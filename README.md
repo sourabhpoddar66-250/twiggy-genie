@@ -4,6 +4,11 @@ Order food from any AI assistant (Claude Desktop, Cursor, MCP Inspector) or Twig
 
 Built for **India AI Open — Round 2 (AI Engineer: Build)**.
 
+- **Live App:** https://twiggy-genie-4lch.onrender.com
+- **Remote MCP Endpoint:** `https://twiggy-genie-4lch.onrender.com/mcp`
+- **Eval Token Endpoint:** `POST https://twiggy-genie-4lch.onrender.com/api/eval/token`
+- **Health Check:** https://twiggy-genie-4lch.onrender.com/health
+
 ---
 
 ## Features
@@ -38,7 +43,7 @@ Built for **India AI Open — Round 2 (AI Engineer: Build)**.
 
 ### 1. Get a fresh isolated test token
 ```bash
-curl -X POST http://localhost:3001/api/eval/token \
+curl -X POST https://twiggy-genie-4lch.onrender.com/api/eval/token \
   -H "Content-Type: application/json" \
   -d '{"diet":"veg","allergens":["peanut"],"city":"Bengaluru","budget":500}'
 ```
@@ -63,7 +68,7 @@ Supported `diet` values: `"veg"`, `"jain"`, `"eggetarian"`, `"nonveg"`.
 {
   "mcpServers": {
     "twiggy-genie": {
-      "url": "http://localhost:3001/mcp",
+      "url": "https://twiggy-genie-4lch.onrender.com/mcp",
       "headers": {
         "Authorization": "Bearer twg_YOUR_TOKEN_HERE"
       }
@@ -71,13 +76,13 @@ Supported `diet` values: `"veg"`, `"jain"`, `"eggetarian"`, `"nonveg"`.
   }
 }
 ```
-*(In production, replace `http://localhost:3001` with your live deployed URL. You can also copy this pre-filled snippet from the Profile modal inside the web app!)*
+*(For local dev, use `http://localhost:3001/mcp`. You can also copy this pre-filled snippet from the Profile modal inside the web app!)*
 
 Test with MCP Inspector:
 ```bash
 npx @modelcontextprotocol/inspector
 # Transport: Streamable HTTP
-# URL: http://localhost:3001/mcp
+# URL: https://twiggy-genie-4lch.onrender.com/mcp
 # Header: Authorization: Bearer <token from /api/eval/token>
 ```
 
@@ -116,8 +121,8 @@ npm test
 # End-to-end evals across all 40 dataset intents + 6 adversarial/Hinglish intents
 npm run eval
 
-# Point evals at a deployed live URL
-EVAL_BASE_URL=https://your-live-url.onrender.com npm run eval
+# Point evals at the live deployed URL
+EVAL_BASE_URL=https://twiggy-genie-4lch.onrender.com npm run eval
 ```
 
 <!-- EVAL_RESULTS_START -->
