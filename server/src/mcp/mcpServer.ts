@@ -19,14 +19,26 @@ import {
 import type { UserProfile } from "../domain/types.js";
 
 function toToolResult(payload: unknown, isError = false) {
+  const content = [
+    {
+      type: "text" as const,
+      text: JSON.stringify(payload, null, 2),
+    },
+  ];
+
+  // MCP SDK validates structuredContent against the tool's success outputSchema.
+  // Omit structuredContent on error responses so validation/guardrail errors return
+  // cleanly with isError: true instead of failing with -32602.
+  if (isError) {
+    return {
+      isError: true,
+      content,
+    };
+  }
+
   return {
-    isError,
-    content: [
-      {
-        type: "text" as const,
-        text: JSON.stringify(payload, null, 2),
-      },
-    ],
+    isError: false,
+    content,
     structuredContent:
       payload && typeof payload === "object" && !Array.isArray(payload)
         ? (payload as Record<string, unknown>)
