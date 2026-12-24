@@ -244,12 +244,13 @@ async function runLlmAgentLoop(params: {
   emit: (event: AgentEvent) => void;
 }): Promise<AgentRunResult> {
   const { llm, user, callMcpTool, toolTrace, emit } = params;
-  const listed = await params.client.listTools();
+  const [listed, usual] = await Promise.all([
+    params.client.listTools(),
+    getUsualOrderSuggestion(user).catch(() => null),
+  ]);
   const mcpTools = listed.tools as unknown as McpToolDef[];
-
-  const usual = await getUsualOrderSuggestion(user).catch(() => null);
   const usualSummary = usual
-    ? `${usual.dishName} from ${usual.restaurantName} (ordered ${usual.orderCount}x, ₹${usual.price})`
+    ? `${usual.dishName} from ${usual.restaurantName} (${usual.orderCount}x, ₹${usual.price})`
     : null;
 
   const openAiTools = mcpTools.map((t) => ({
@@ -263,7 +264,7 @@ async function runLlmAgentLoop(params: {
 
   const messages: OpenAiMessage[] = [
     { role: "system", content: buildGenieSystemPrompt(user, usualSummary) },
-    ...params.history.slice(-10).map((m) => ({
+    ...params.history.slice(-8).map((m) => ({
       role: m.role,
       content: m.content,
     })),
@@ -278,7 +279,8 @@ async function runLlmAgentLoop(params: {
   let pendingConfirmationId: string | undefined;
   let requiresHighValueAck = false;
 
-  const MAX_STEPS = 8;
+  const READ_ONLY_TOOLS = new Set(["search_restaurants", "get_menu", "view_cart", "track_order"]);
+  const MAX_STEPS = 6;
   for (let step = 0; step < MAX_STEPS; step++) {
     const resp = await fetch(`${llm.baseUrl}/chat/completions`, {
       method: "POST",
@@ -322,15 +324,38 @@ async function runLlmAgentLoop(params: {
       tool_calls: toolCalls,
     });
 
-    for (const tc of toolCalls) {
-      let args: Record<string, unknown> = {};
+    const parseArgs = (raw: string): Record<string, unknown> => {
       try {
-        args = tc.function.arguments ? JSON.parse(tc.function.arguments) : {};
+        return raw ? JSON.parse(raw) : {};
       } catch {
-        args = {};
+        return {};
       }
-      const { parsed, isError } = await callMcpTool(tc.function.name, args);
+    };
 
+    const allReadOnly =
+      toolCalls.length > 1 && toolCalls.every((tc) => READ_ONLY_TOOLS.has(tc.function.name));
+
+    const results = allReadOnly
+      ? await Promise.all(
+          toolCalls.map(async (tc) => ({
+            tc,
+            ...(await callMcpTool(tc.function.name, parseArgs(tc.function.arguments))),
+          }))
+        )
+      : await (async () => {
+          const seq: Array<{
+            tc: OpenAiToolCall;
+            parsed: Record<string, unknown>;
+            isError: boolean;
+          }> = [];
+          for (const tc of toolCalls) {
+            const out = await callMcpTool(tc.function.name, parseArgs(tc.function.arguments));
+            seq.push({ tc, ...out });
+          }
+          return seq;
+        })();
+
+    for (const { tc, parsed, isError } of results) {
       if (tc.function.name === "preview_order" && !isError) {
         pendingConfirmationId = String(parsed.confirmation_id);
         requiresHighValueAck = Boolean(parsed.requires_high_value_ack);
