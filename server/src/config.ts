@@ -66,7 +66,7 @@ export function resolveLlmConfig(): LlmConfig {
       provider: "gemini",
       apiKey: process.env.GEMINI_API_KEY.trim(),
       baseUrl: overrideBase || "https://generativelanguage.googleapis.com/v1beta/openai",
-      model: overrideModel || "gemini-2.5-flash",
+      model: overrideModel || "gemini-3.5-flash-lite",
       inputCostPer1M: 0.15,
       outputCostPer1M: 0.6,
     };
@@ -86,7 +86,7 @@ export function resolveLlmConfig(): LlmConfig {
       provider: "openrouter",
       apiKey: process.env.OPENROUTER_API_KEY.trim(),
       baseUrl: overrideBase || "https://openrouter.ai/api/v1",
-      model: overrideModel || "google/gemini-2.5-flash",
+      model: overrideModel || "google/gemini-3.5-flash-lite",
       inputCostPer1M: 0.15,
       outputCostPer1M: 0.6,
     };
