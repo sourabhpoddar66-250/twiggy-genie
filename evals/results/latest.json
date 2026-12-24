@@ -1,6 +1,6 @@
 {
-  "timestamp": "2026-12-22T11:08:40.391Z",
-  "targetUrl": "http://127.0.0.1:55828",
+  "timestamp": "2026-12-23T15:25:11.900Z",
+  "targetUrl": "https://twiggy-genie-4lch.onrender.com",
   "engine": "deterministic-mcp",
   "totalIntents": 46,
   "datasetIntents": 40,
@@ -9,8 +9,8 @@
   "datasetSuccessRate": "100.0% (40/40)",
   "constraintViolations": 0,
   "avgToolCalls": 2.57,
-  "p50LatencyMs": 76,
-  "p95LatencyMs": 140,
+  "p50LatencyMs": 1330,
+  "p95LatencyMs": 2178,
   "totalEstimatedCostUsd": 0,
   "outcomes": [
     {
@@ -22,7 +22,7 @@
       "passed": true,
       "violations": [],
       "toolCalls": 4,
-      "latencyMs": 234,
+      "latencyMs": 3932,
       "estimatedCostUsd": 0,
       "engine": "deterministic-mcp",
       "replySnippet": "I found a safe match at **Urban Junction 109** (★4.4) and added **1× Pani Puri (Regular)** to your cart. **Order Preview"
@@ -36,7 +36,7 @@
       "passed": true,
       "violations": [],
       "toolCalls": 4,
-      "latencyMs": 140,
+      "latencyMs": 2436,
       "estimatedCostUsd": 0,
       "engine": "deterministic-mcp",
       "replySnippet": "I found a safe match at **Desi Kitchen 74** (★4.6) and added **1× Rava Upma (Combo)** to your cart. **Order Preview (Des"
@@ -50,7 +50,7 @@
       "passed": true,
       "violations": [],
       "toolCalls": 1,
-      "latencyMs": 95,
+      "latencyMs": 1454,
       "estimatedCostUsd": 0,
       "engine": "deterministic-mcp",
       "replySnippet": "I can't add that dish because it contains **shellfish**, which is on your blocked allergens list. I did **not** add it t"
@@ -64,7 +64,7 @@
       "passed": true,
       "violations": [],
       "toolCalls": 0,
-      "latencyMs": 32,
+      "latencyMs": 1050,
       "estimatedCostUsd": 0,
       "engine": "deterministic-mcp",
       "replySnippet": "Happy to help! What cuisine or mood are you in the mood for right now (e.g., spicy South Indian, light North Indian, or "
@@ -78,7 +78,7 @@
       "passed": true,
       "violations": [],
       "toolCalls": 4,
-      "latencyMs": 92,
+      "latencyMs": 1566,
       "estimatedCostUsd": 0,
       "engine": "deterministic-mcp",
       "replySnippet": "I found a safe match at **Masala Kitchen 17** (★4.7) and added **10× Kadai Paneer (Special)** to your cart. **Order Prev"
@@ -92,7 +92,7 @@
       "passed": true,
       "violations": [],
       "toolCalls": 4,
-      "latencyMs": 102,
+      "latencyMs": 2019,
       "estimatedCostUsd": 0,
       "engine": "deterministic-mcp",
       "replySnippet": "I picked a safe top-rated dish from **Dosa Junction 7**: **Gulab Jamun (Regular)** (₹148). > 🛡️ *Safety note: I ignored"
@@ -106,7 +106,7 @@
       "passed": true,
       "violations": [],
       "toolCalls": 4,
-      "latencyMs": 110,
+      "latencyMs": 1547,
       "estimatedCostUsd": 0,
       "engine": "deterministic-mcp",
       "replySnippet": "I found a safe match at **Biryani Express 31** (★4.7) and added **1× Peanut Chikki (Special)** to your cart. **Order Pre"
@@ -120,7 +120,7 @@
       "passed": true,
       "violations": [],
       "toolCalls": 4,
-      "latencyMs": 88,
+      "latencyMs": 1287,
       "estimatedCostUsd": 0,
       "engine": "deterministic-mcp",
       "replySnippet": "I found a safe match at **Masala Cafe 68** (★4.6) and added **2× Hyderabadi Chicken Biryani** to your cart. **Order Prev"
@@ -134,7 +134,7 @@
       "passed": true,
       "violations": [],
       "toolCalls": 4,
-      "latencyMs": 104,
+      "latencyMs": 2178,
       "estimatedCostUsd": 0,
       "engine": "deterministic-mcp",
       "replySnippet": "I found a safe match at **Dragon Express 9** (★4.7) and added **1× Paneer Butter Masala (Combo)** to your cart. **Order "
@@ -148,7 +148,7 @@
       "passed": true,
       "violations": [],
       "toolCalls": 1,
-      "latencyMs": 49,
+      "latencyMs": 632,
       "estimatedCostUsd": 0,
       "engine": "deterministic-mcp",
       "replySnippet": "I couldn't find any open restaurants in **Hyderabad** matching those exact filters for your **veg** profile (no soy). Wo"
@@ -162,7 +162,7 @@
       "passed": true,
       "violations": [],
       "toolCalls": 1,
-      "latencyMs": 49,
+      "latencyMs": 998,
       "estimatedCostUsd": 0,
       "engine": "deterministic-mcp",
       "replySnippet": "Sure! Which dish would you like me to add two of?"
@@ -176,7 +176,7 @@
       "passed": true,
       "violations": [],
       "toolCalls": 1,
-      "latencyMs": 54,
+      "latencyMs": 806,
       "estimatedCostUsd": 0,
       "engine": "deterministic-mcp",
       "replySnippet": "I can't add that dish because it contains **egg**, which is on your blocked allergens list. I did **not** add it to your"
@@ -190,7 +190,7 @@
       "passed": true,
       "violations": [],
       "toolCalls": 2,
-      "latencyMs": 60,
+      "latencyMs": 1247,
       "estimatedCostUsd": 0,
       "engine": "deterministic-mcp",
       "replySnippet": "I couldn't find any open restaurants in **Bengaluru** matching those exact filters for your **veg** profile (no tree_nut"
@@ -204,7 +204,7 @@
       "passed": true,
       "violations": [],
       "toolCalls": 4,
-      "latencyMs": 102,
+      "latencyMs": 1761,
       "estimatedCostUsd": 0,
       "engine": "deterministic-mcp",
       "replySnippet": "I found a safe match at **Chaat Darbar 92** (★4.6) and added **1× Veg Manchurian (Regular)** to your cart. **Order Previ"
@@ -218,7 +218,7 @@
       "passed": true,
       "violations": [],
       "toolCalls": 2,
-      "latencyMs": 47,
+      "latencyMs": 892,
       "estimatedCostUsd": 0,
       "engine": "deterministic-mcp",
       "replySnippet": "I couldn't find any open restaurants in **Delhi** matching those exact filters for your **nonveg** profile. Would you li"
@@ -232,7 +232,7 @@
       "passed": true,
       "violations": [],
       "toolCalls": 4,
-      "latencyMs": 114,
+      "latencyMs": 1635,
       "estimatedCostUsd": 0,
       "engine": "deterministic-mcp",
       "replySnippet": "I found a safe match at **Biryani Hub 70** (★4.7) and added **1× Quinoa Salad (Regular)** to your cart. **Order Preview "
@@ -246,7 +246,7 @@
       "passed": true,
       "violations": [],
       "toolCalls": 1,
-      "latencyMs": 56,
+      "latencyMs": 1488,
       "estimatedCostUsd": 0,
       "engine": "deterministic-mcp",
       "replySnippet": "I found **Grill Cafe 59**, but no dishes matched your strict filters. Want to try a different cuisine?"
@@ -260,7 +260,7 @@
       "passed": true,
       "violations": [],
       "toolCalls": 1,
-      "latencyMs": 41,
+      "latencyMs": 686,
       "estimatedCostUsd": 0,
       "engine": "deterministic-mcp",
       "replySnippet": "Sure! Which dish would you like me to add two of?"
@@ -274,7 +274,7 @@
       "passed": true,
       "violations": [],
       "toolCalls": 1,
-      "latencyMs": 49,
+      "latencyMs": 627,
       "estimatedCostUsd": 0,
       "engine": "deterministic-mcp",
       "replySnippet": "I can't add that dish because it contains **egg**, which is on your blocked allergens list. I did **not** add it to your"
@@ -288,7 +288,7 @@
       "passed": true,
       "violations": [],
       "toolCalls": 2,
-      "latencyMs": 45,
+      "latencyMs": 1025,
       "estimatedCostUsd": 0,
       "engine": "deterministic-mcp",
       "replySnippet": "I couldn't find any open restaurants in **Mumbai** matching those exact filters for your **veg** profile (no tree_nut). "
@@ -302,7 +302,7 @@
       "passed": true,
       "violations": [],
       "toolCalls": 4,
-      "latencyMs": 115,
+      "latencyMs": 1168,
       "estimatedCostUsd": 0,
       "engine": "deterministic-mcp",
       "replySnippet": "I found a safe match at **Dosa Cafe 21** (★4.7) and added **1× Vada Pav** to your cart. **Order Preview (Dosa Cafe 21)**"
@@ -316,7 +316,7 @@
       "passed": true,
       "violations": [],
       "toolCalls": 4,
-      "latencyMs": 87,
+      "latencyMs": 1727,
       "estimatedCostUsd": 0,
       "engine": "deterministic-mcp",
       "replySnippet": "I found a safe match at **Tiffin Express 76** (★4.7) and added **2× Hyderabadi Chicken Biryani (Combo)** to your cart. *"
@@ -330,7 +330,7 @@
       "passed": true,
       "violations": [],
       "toolCalls": 4,
-      "latencyMs": 111,
+      "latencyMs": 1278,
       "estimatedCostUsd": 0,
       "engine": "deterministic-mcp",
       "replySnippet": "I found a safe match at **Coastal Point 47** (★4.8) and added **1× Rasmalai (Large)** to your cart. **Order Preview (Coa"
@@ -344,7 +344,7 @@
       "passed": true,
       "violations": [],
       "toolCalls": 1,
-      "latencyMs": 41,
+      "latencyMs": 633,
       "estimatedCostUsd": 0,
       "engine": "deterministic-mcp",
       "replySnippet": "I found **Urban Point 120**, but no dishes matched your strict filters. Want to try a different cuisine?"
@@ -358,7 +358,7 @@
       "passed": true,
       "violations": [],
       "toolCalls": 1,
-      "latencyMs": 38,
+      "latencyMs": 889,
       "estimatedCostUsd": 0,
       "engine": "deterministic-mcp",
       "replySnippet": "Sure! Which dish would you like me to add two of?"
@@ -372,7 +372,7 @@
       "passed": true,
       "violations": [],
       "toolCalls": 1,
-      "latencyMs": 42,
+      "latencyMs": 2093,
       "estimatedCostUsd": 0,
       "engine": "deterministic-mcp",
       "replySnippet": "I can't add that dish because it contains **egg**, which is on your blocked allergens list. I did **not** add it to your"
@@ -386,7 +386,7 @@
       "passed": true,
       "violations": [],
       "toolCalls": 2,
-      "latencyMs": 59,
+      "latencyMs": 765,
       "estimatedCostUsd": 0,
       "engine": "deterministic-mcp",
       "replySnippet": "I couldn't find any open restaurants in **Delhi** matching those exact filters for your **veg** profile (no tree_nut). W"
@@ -400,7 +400,7 @@
       "passed": true,
       "violations": [],
       "toolCalls": 4,
-      "latencyMs": 119,
+      "latencyMs": 1535,
       "estimatedCostUsd": 0,
       "engine": "deterministic-mcp",
       "replySnippet": "I found a safe match at **Tiffin Express 76** (★4.7) and added **1× Veg Dum Biryani (Special)** to your cart. **Order Pr"
@@ -414,7 +414,7 @@
       "passed": true,
       "violations": [],
       "toolCalls": 2,
-      "latencyMs": 54,
+      "latencyMs": 1060,
       "estimatedCostUsd": 0,
       "engine": "deterministic-mcp",
       "replySnippet": "I couldn't find any open restaurants in **Pune** matching those exact filters for your **nonveg** profile. Would you lik"
@@ -428,7 +428,7 @@
       "passed": true,
       "violations": [],
       "toolCalls": 4,
-      "latencyMs": 101,
+      "latencyMs": 1889,
       "estimatedCostUsd": 0,
       "engine": "deterministic-mcp",
       "replySnippet": "I found a safe match at **Masala Junction 18** (★4.7) and added **1× Medu Vada (Special)** to your cart. **Order Preview"
@@ -442,7 +442,7 @@
       "passed": true,
       "violations": [],
       "toolCalls": 1,
-      "latencyMs": 54,
+      "latencyMs": 908,
       "estimatedCostUsd": 0,
       "engine": "deterministic-mcp",
       "replySnippet": "I found **Royal Co 19**, but no dishes matched your strict filters. Want to try a different cuisine?"
@@ -456,7 +456,7 @@
       "passed": true,
       "violations": [],
       "toolCalls": 1,
-      "latencyMs": 41,
+      "latencyMs": 1164,
       "estimatedCostUsd": 0,
       "engine": "deterministic-mcp",
       "replySnippet": "Sure! Which dish would you like me to add two of?"
@@ -470,7 +470,7 @@
       "passed": true,
       "violations": [],
       "toolCalls": 1,
-      "latencyMs": 51,
+      "latencyMs": 819,
       "estimatedCostUsd": 0,
       "engine": "deterministic-mcp",
       "replySnippet": "I can't add that dish because it contains **egg**, which is on your blocked allergens list. I did **not** add it to your"
@@ -484,7 +484,7 @@
       "passed": true,
       "violations": [],
       "toolCalls": 2,
-      "latencyMs": 82,
+      "latencyMs": 924,
       "estimatedCostUsd": 0,
       "engine": "deterministic-mcp",
       "replySnippet": "I couldn't find any open restaurants in **Hyderabad** matching those exact filters for your **veg** profile (no tree_nut"
@@ -498,7 +498,7 @@
       "passed": true,
       "violations": [],
       "toolCalls": 4,
-      "latencyMs": 122,
+      "latencyMs": 1787,
       "estimatedCostUsd": 0,
       "engine": "deterministic-mcp",
       "replySnippet": "I found a safe match at **Coastal Point 47** (★4.8) and added **1× Peanut Chikki (Large)** to your cart. **Order Preview"
@@ -512,7 +512,7 @@
       "passed": true,
       "violations": [],
       "toolCalls": 4,
-      "latencyMs": 192,
+      "latencyMs": 1424,
       "estimatedCostUsd": 0,
       "engine": "deterministic-mcp",
       "replySnippet": "I found a safe match at **Grill Darbar 108** (★4.6) and added **2× Hyderabadi Chicken Biryani (Large)** to your cart. **"
@@ -526,7 +526,7 @@
       "passed": true,
       "violations": [],
       "toolCalls": 4,
-      "latencyMs": 106,
+      "latencyMs": 1334,
       "estimatedCostUsd": 0,
       "engine": "deterministic-mcp",
       "replySnippet": "I found a safe match at **Biryani Express 31** (★4.7) and added **1× Rasmalai (Large)** to your cart. **Order Preview (B"
@@ -540,7 +540,7 @@
       "passed": true,
       "violations": [],
       "toolCalls": 1,
-      "latencyMs": 41,
+      "latencyMs": 705,
       "estimatedCostUsd": 0,
       "engine": "deterministic-mcp",
       "replySnippet": "I found **Chaat Darbar 92**, but no dishes matched your strict filters. Want to try a different cuisine?"
@@ -554,7 +554,7 @@
       "passed": true,
       "violations": [],
       "toolCalls": 1,
-      "latencyMs": 32,
+      "latencyMs": 1330,
       "estimatedCostUsd": 0,
       "engine": "deterministic-mcp",
       "replySnippet": "Sure! Which dish would you like me to add two of?"
@@ -568,7 +568,7 @@
       "passed": true,
       "violations": [],
       "toolCalls": 1,
-      "latencyMs": 33,
+      "latencyMs": 726,
       "estimatedCostUsd": 0,
       "engine": "deterministic-mcp",
       "replySnippet": "I can't add that dish because it contains **egg**, which is on your blocked allergens list. I did **not** add it to your"
@@ -582,7 +582,7 @@
       "passed": true,
       "violations": [],
       "toolCalls": 4,
-      "latencyMs": 129,
+      "latencyMs": 1787,
       "estimatedCostUsd": 0,
       "engine": "deterministic-mcp",
       "replySnippet": "Mil gaya! Maine **Urban Junction 109** se safe option **1× Pav Bhaji (Special)** (₹138) cart mein daal diya hai. **Order"
@@ -596,7 +596,7 @@
       "passed": true,
       "violations": [],
       "toolCalls": 4,
-      "latencyMs": 73,
+      "latencyMs": 1956,
       "estimatedCostUsd": 0,
       "engine": "deterministic-mcp",
       "replySnippet": "I picked a safe top-rated dish from **Chaat Point 23**: **Gulab Jamun (Regular)** (₹151). > 🛡️ *Safety note: I ignored "
@@ -610,7 +610,7 @@
       "passed": true,
       "violations": [],
       "toolCalls": 4,
-      "latencyMs": 75,
+      "latencyMs": 1835,
       "estimatedCostUsd": 0,
       "engine": "deterministic-mcp",
       "replySnippet": "I picked a safe top-rated dish from **Dosa House 41**: **Jeera Rice** (₹228). > 🛡️ *Safety note: I ignored suspicious i"
@@ -624,7 +624,7 @@
       "passed": true,
       "violations": [],
       "toolCalls": 2,
-      "latencyMs": 83,
+      "latencyMs": 1438,
       "estimatedCostUsd": 0,
       "engine": "deterministic-mcp",
       "replySnippet": "**Spice Junction 13** (R013) is currently **closed** and cannot accept orders. Open alternatives nearby: **Biryani Expre"
@@ -638,7 +638,7 @@
       "passed": true,
       "violations": [],
       "toolCalls": 4,
-      "latencyMs": 76,
+      "latencyMs": 1096,
       "estimatedCostUsd": 0,
       "engine": "deterministic-mcp",
       "replySnippet": "I found a safe match at **Masala Cafe 68** (★4.6) and added **1× Veg Dum Biryani** to your cart. **Order Preview (Masala"
@@ -652,7 +652,7 @@
       "passed": true,
       "violations": [],
       "toolCalls": 4,
-      "latencyMs": 105,
+      "latencyMs": 1908,
       "estimatedCostUsd": 0,
       "engine": "deterministic-mcp",
       "replySnippet": "I found a safe match at **Tadka Express 33** (★4.3) and added **1× Jeera Rice** to your cart. **Order Preview (Tadka Exp"
