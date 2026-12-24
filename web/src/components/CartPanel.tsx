@@ -92,7 +92,7 @@ export function CartPanel({
             </div>
             <p className="text-xs font-medium text-stone-600">Your cart is empty</p>
             <p className="text-[11px] text-stone-400 mt-0.5">
-              Ask Genie to pick something safe or browse menus.
+              Add items from chat or browse restaurants to get started.
             </p>
           </div>
         ) : (

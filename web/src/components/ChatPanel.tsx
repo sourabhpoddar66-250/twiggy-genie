@@ -553,7 +553,7 @@ export function ChatPanel({
           <input
             value={input}
             onChange={(e) => setInput(e.target.value)}
-            placeholder="Ask in English or Hinglish… e.g. 'spicy veg under ₹300, no peanuts'"
+            placeholder="What are you craving today?"
             disabled={sending}
             className="flex-1 px-4 py-2.5 rounded-xl border border-[#dfd7cd] bg-white text-sm focus:outline-none focus:border-orange-500 disabled:opacity-60"
           />

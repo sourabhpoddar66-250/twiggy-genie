@@ -2,7 +2,6 @@ import {
   Compass,
   LogOut,
   MapPin,
-  ShieldAlert,
   Sparkles,
   UserCircle,
   Users,
@@ -19,12 +18,16 @@ interface Props {
   onLogout: () => void;
 }
 
-const DIET_COLORS: Record<string, string> = {
-  jain: "bg-emerald-50 text-emerald-800 border-emerald-200",
-  veg: "bg-green-50 text-green-800 border-green-200",
-  eggetarian: "bg-amber-50 text-amber-800 border-amber-200",
-  nonveg: "bg-rose-50 text-rose-800 border-rose-200",
-};
+function formatLocationLabel(user: UserProfile): string {
+  const parts = (user.address || "")
+    .split(",")
+    .map((p) => p.trim())
+    .filter(Boolean);
+  if (parts.length >= 2) {
+    return parts.slice(-2).join(", ");
+  }
+  return user.city;
+}
 
 export function Header({
   user,
@@ -52,28 +55,9 @@ export function Header({
           </div>
           <div className="hidden md:flex items-center gap-1.5 text-[11px] text-stone-500 truncate">
             <MapPin className="w-3 h-3 text-orange-500 shrink-0" />
-            <span className="truncate">{user.city}</span>
-            <span>·</span>
-            <span>₹{user.defaultBudget} budget</span>
+            <span className="truncate">{formatLocationLabel(user)}</span>
           </div>
         </div>
-      </div>
-
-      {/* Active Guardrail Pills */}
-      <div className="hidden xl:flex items-center gap-1.5">
-        <span
-          className={`px-2.5 py-1 rounded-full text-xs font-medium border capitalize ${
-            DIET_COLORS[user.diet] || DIET_COLORS.veg
-          }`}
-        >
-          {user.diet}
-        </span>
-        {user.allergens.length > 0 && (
-          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium bg-red-50 text-red-700 border border-red-200">
-            <ShieldAlert className="w-3 h-3" />
-            No {user.allergens.map((a) => a.replace("_", " ")).join(", ")}
-          </span>
-        )}
       </div>
 
       {/* Actions */}
