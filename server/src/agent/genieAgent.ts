@@ -385,9 +385,12 @@ async function runLlmAgentLoop(params: {
   }
 
   if (!finalReply) {
-    finalReply = preview
-      ? `Here's your order preview (₹${preview.cart.total}, ETA ~${preview.cart.etaMinutes} min). Reply **yes** to confirm!`
-      : "I've completed your request. Let me know if you'd like to adjust anything!";
+    finalReply = buildFallbackReplyFromTrace({
+      userMessage: params.message,
+      toolTrace,
+      preview,
+      order,
+    });
   }
 
   // Stream text cleanly in small chunks for smooth UX
@@ -844,6 +847,129 @@ function toPreview(parsed: Record<string, unknown>): OrderPreview {
     message: String(parsed.message ?? ""),
     cart: parsed.cart as OrderPreview["cart"],
   };
+}
+
+function buildFallbackReplyFromTrace(params: {
+  userMessage: string;
+  toolTrace: ToolTraceEntry[];
+  preview?: OrderPreview;
+  order?: OrderRecord;
+}): string {
+  const { userMessage, toolTrace, preview, order } = params;
+
+  // 1. If preview_order succeeded, always summarize cart, total, ETA, confirmation_id and ask for confirmation
+  if (preview) {
+    return formatPreviewMessage(preview, "Here's your order preview:");
+  }
+
+  // 2. If an order was placed/tracked/cancelled, summarize it honestly
+  if (order) {
+    return `Order **${order.id}** from **${order.restaurantName}** is **${order.status}** — total **₹${order.total}**, ETA **~${order.etaMinutes} min**, delivery address: ${order.deliveryAddress}.`;
+  }
+
+  // 3. If a guardrail or tool error blocked the latest action, report it honestly with safe alternatives
+  const lastBlocked = [...toolTrace].reverse().find((t) => t.guardrailBlocked || !t.ok);
+  const lastSearchWithResults = [...toolTrace]
+    .reverse()
+    .find((t) => {
+      if (t.tool !== "search_restaurants" || !t.ok) return false;
+      const body = t.resultPreview as { count?: number; restaurants?: unknown[] } | undefined;
+      return (body?.count ?? body?.restaurants?.length ?? 0) > 0;
+    });
+
+  if (lastBlocked && !lastSearchWithResults) {
+    const body = lastBlocked.resultPreview as
+      | { message?: string; safeAlternatives?: Array<{ name?: string; restaurantName?: string; price?: number }> }
+      | undefined;
+    const alts = (body?.safeAlternatives ?? [])
+      .slice(0, 3)
+      .map((a) => `- **${a.name}** from ${a.restaurantName} (₹${a.price})`)
+      .join("\n");
+    const reason = body?.message || lastBlocked.summary;
+    return alts
+      ? `I couldn't complete that request: ${reason}\n\nSafe alternatives nearby:\n${alts}\n\nWould you like me to add one of these instead?`
+      : `I couldn't complete that request: ${reason} Would you like me to look for a safe alternative?`;
+  }
+
+  // 4. Inspect search_restaurants calls to report missing dishes and closest matches
+  const searchCalls = toolTrace.filter((t) => t.tool === "search_restaurants" && t.ok);
+  const emptyQueries = searchCalls
+    .filter((t) => {
+      const body = t.resultPreview as { count?: number; restaurants?: unknown[] } | undefined;
+      return (body?.count ?? body?.restaurants?.length ?? 0) === 0;
+    })
+    .map((t) => String(t.args.query || t.args.cuisine || "").trim())
+    .filter(Boolean);
+
+  if (lastSearchWithResults) {
+    const body = lastSearchWithResults.resultPreview as {
+      restaurants?: Array<{
+        name?: string;
+        rating?: number;
+        etaMinutes?: number;
+        sampleSafeDishes?: Array<{ name?: string; price?: number }>;
+      }>;
+    };
+    const options: string[] = [];
+    for (const r of body.restaurants ?? []) {
+      const dish = r.sampleSafeDishes?.[0];
+      if (dish?.name) {
+        options.push(
+          `- **${dish.name}** from ${r.name} (₹${dish.price}, ~${r.etaMinutes ?? 25} min)`
+        );
+      } else if (r.name) {
+        options.push(`- **${r.name}** (★${r.rating}, ~${r.etaMinutes ?? 25} min)`);
+      }
+      if (options.length >= 3) break;
+    }
+
+    if (emptyQueries.length > 0 && options.length > 0) {
+      return `I couldn't find an exact match for **${emptyQueries[0]}**. Here are the closest options available:\n${options.join("\n")}\n\nWould you like me to add one of these to your cart?`;
+    }
+    if (options.length > 0) {
+      return `Here are the closest safe options I found:\n${options.join("\n")}\n\nWhich one should I add to your cart?`;
+    }
+  }
+
+  if (emptyQueries.length > 0) {
+    return `I couldn't find **${emptyQueries[0]}** at any open restaurant matching your profile right now. Would you like to try a different dish or cuisine?`;
+  }
+
+  // 5. Inspect get_menu results
+  const lastMenu = [...toolTrace].reverse().find((t) => t.tool === "get_menu" && t.ok);
+  if (lastMenu) {
+    const body = lastMenu.resultPreview as {
+      restaurant?: { name?: string; isOpen?: boolean };
+      dishes?: Array<{ name?: string; price?: number; safeForUser?: boolean }>;
+    };
+    if (body.restaurant && body.restaurant.isOpen === false) {
+      return `**${body.restaurant.name}** is currently closed and cannot take orders. Would you like me to find an open alternative nearby?`;
+    }
+    const safeDishes = (body.dishes ?? []).filter((d) => d.safeForUser !== false).slice(0, 3);
+    if (safeDishes.length > 0) {
+      const list = safeDishes.map((d) => `- **${d.name}** (₹${d.price})`).join("\n");
+      return `From **${body.restaurant?.name ?? "that restaurant"}**, here are the top safe options:\n${list}\n\nWhich one would you like me to add?`;
+    }
+    return `I checked **${body.restaurant?.name ?? "that restaurant"}**, but no dishes matched your current filters. Would you like me to search somewhere else?`;
+  }
+
+  // 6. Inspect latest cart action
+  const lastCart = [...toolTrace]
+    .reverse()
+    .find(
+      (t) =>
+        ["add_to_cart", "update_cart_item", "view_cart"].includes(t.tool) && t.ok
+    );
+  if (lastCart) {
+    const cart = (lastCart.resultPreview as { cart?: OrderPreview["cart"] } | undefined)?.cart;
+    if (cart && cart.items.length > 0) {
+      const items = cart.items.map((i) => `${i.quantity}× **${i.dishName}**`).join(", ");
+      return `Your cart currently has ${items} from **${cart.restaurantName}** (total **₹${cart.total}**). Would you like me to preview the order so you can confirm?`;
+    }
+    return "Your cart is currently empty. Which dish or cuisine would you like to look for?";
+  }
+
+  return `I didn't find an exact match for "${userMessage.slice(0, 80)}" yet. Which cuisine, dish, or budget would you like me to search for?`;
 }
 
 function formatPreviewMessage(preview: OrderPreview, intro: string): string {
